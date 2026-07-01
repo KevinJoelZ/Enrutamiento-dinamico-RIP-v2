@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verificación del enrutamiento RIP v2: comandos show ip protocols, show ip route, show ip rip database y debug.">
+  <title>Verificación - RIP v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav__brand" href="index.html">
+        <span class="nav__icon" aria-hidden="true">⬡</span>
+        RIP v2
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="introduccion.html">Introducción</a></li>
+        <li><a href="configuracion.html">Configuración</a></li>
+        <li><a href="verificacion.html" class="active">Verificación</a></li>
+        <li><a href="pruebas.html">Pruebas</a></li>
+        <li><a href="diferencias.html">Diferencias</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span>/</span>
+          <span>Verificación</span>
+        </nav>
+        <h1>Verificación del Enrutamiento RIP v2</h1>
+        <p class="page-hero__lead">Comandos de diagnóstico para verificar que las rutas se estén aprendiendo correctamente y diagnosticar problemas.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="sidebar">
+        <h2>Navegación</h2>
+        <a href="index.html">Inicio</a>
+        <a href="#comandos" class="is-active">Comandos de verificación</a>
+        <a href="#tabla">Interpretación de tabla</a>
+        <a href="#convergencia">Convergencia</a>
+        <a href="#problemas">Problemas comunes</a>
+      </aside>
+
+      <div class="page-content">
+        <h2 id="comandos">Comandos de Verificación</h2>
+            
+        <p>Una vez configurado RIP v2 en todos los routers, es fundamental verificar que el protocolo esté funcionando correctamente. Existen varios comandos que nos permiten diagnosticar el estado del enrutamiento y asegurar que las rutas se están aprendiendo y propagando adecuadamente.</p>
+
+        <h3>show ip protocols</h3>
+        <p>Este comando muestra información detallada sobre los protocolos de enrutamiento configurados en el router:</p>
+        <ul class="styled-list">
+          <li>Versiones de RIP configuradas</li>
+          <li>Interfaces participantes en RIP</li>
+          <li>Temporizadores (update, invalid, hold, flush)</li>
+          <li>Redes anunciadas</li>
+          <li>Vecinos RIP detectados</li>
+        </ul>
+        <div class="code-block"><code>Router# show ip protocols</code></div>
+
+        <figure class="figure-showcase">
+          <button class="gallery__trigger" type="button" data-src="assets/images/6.jpeg" data-caption="Salida del comando show ip protocols mostrando la configuración RIP">
+            <img src="assets/images/6.jpeg" alt="Verificación de protocolos IP">
+          </button>
+          <figcaption>Figura 6: Salida del comando show ip protocols mostrando la configuración RIP</figcaption>
+        </figure>
+
+        <h3>show ip route</h3>
+        <p>El comando más importante para verificar el enrutamiento. Muestra la tabla de enrutamiento completa:</p>
+        <ul class="styled-list">
+          <li><strong>Rutas conectadas (C):</strong> Redes directamente conectadas al router</li>
+          <li><strong>Rutas RIP (R):</strong> Rutas aprendidas mediante RIP</li>
+          <li><strong>Métrica:</strong> Número de saltos a cada destino</li>
+          <li><strong>Next-hop:</strong> Próximo router para llegar al destino</li>
+        </ul>
+        <div class="code-block"><code>Router# show ip route</code></div>
+
+        <h3 id="tabla">Interpretación de la Tabla de Enrutamiento</h3>
+        <p>Al ejecutar <code>show ip route</code>, buscaremos:</p>
+        <ul class="styled-list">
+          <li>Que aparezcan rutas con la letra "R" (indicando rutas aprendidas por RIP)</li>
+          <li>Que el número de saltos sea razonable (menor a 16)</li>
+          <li>Que todas las redes de la topología estén presentes</li>
+          <li>Que no haya rutas marcadas como "posiblemente down"</li>
+        </ul>
+
+        <figure class="figure-showcase">
+          <button class="gallery__trigger" type="button" data-src="assets/images/7.jpeg" data-caption="Tabla de enrutamiento mostrando rutas aprendidas por RIP v2">
+            <img src="assets/images/7.jpeg" alt="Tabla de enrutamiento RIP">
+          </button>
+          <figcaption>Figura 7: Tabla de enrutamiento mostrando rutas aprendidas por RIP v2</figcaption>
+        </figure>
+
+        <h3>show ip rip database</h3>
+        <p>Muestra la base de datos RIP del router, que contiene toda la información de enrutamiento aprendida:</p>
+        <div class="code-block"><code>Router# show ip rip database</code></div>
+
+        <h3>debug ip rip</h3>
+        <p>Para ver en tiempo real las actualizaciones RIP que se envían y reciben (útil para troubleshooting):</p>
+        <div class="code-block"><code>Router# debug ip rip
+Router# no debug ip rip  (para desactivar)</code></div>
+
+        <h3 id="convergencia">Verificación de Convergencia</h3>
+        <p>La convergencia es el tiempo que tardan todos los routers en tener la misma información de enrutamiento. Con RIP, esto puede tardar hasta 180 segundos en casos de fallo. Para verificar la convergencia:</p>
+        <ul class="styled-list">
+          <li>Verificar que todos los routers tengan las mismas rutas</li>
+          <li>Comprobar que no haya rutas fluctuantes</li>
+          <li>Observar el temporizador de invalid (180 segundos por defecto)</li>
+        </ul>
+
+        <h3 id="problemas">Problemas Comunes y Soluciones</h3>
+        <ul class="styled-list">
+          <li><strong>Rutas no aparecen:</strong> Verificar que las redes estén correctamente declaradas</li>
+          <li><strong>Version mismatch:</strong> Asegurar que todos los routers usen RIP v2</li>
+          <li><strong>Autosummary:</strong> Usar <code>no auto-summary</code> si se usan subredes</li>
+          <li><strong>Passive interfaces:</strong> Verificar que las interfaces correctas estén activas</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Tip:</strong> Usa <code>debug ip rip</code> con precaución en redes de producción, ya que puede generar mucha salida en la consola.</p>
+        </div>
+
+        <nav class="topic-nav">
+          <a href="configuracion.html">
+            <span class="topic-nav__label">Anterior</span>
+            <span class="topic-nav__title">Configuración</span>
+          </a>
+          <a href="pruebas.html" class="topic-nav__next">
+            <span class="topic-nav__label">Siguiente</span>
+            <span class="topic-nav__title">Pruebas</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span id="current-year">2026</span> Enrutamiento Dinámico RIP v2 · Manejo de Redes Avanzadas · ITECSUR</p>
+      <p class="site-footer__meta">Material académico · TSUDS · 5.º Semestre</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox__close" type="button" aria-label="Cerrar imagen">&times;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="" alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

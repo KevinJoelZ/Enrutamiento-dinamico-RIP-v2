@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guía sobre enrutamiento dinámico RIP v2: conceptos, configuración, verificación y diferencias con RIP v1.">
+  <title>Enrutamiento Dinámico RIP v2 | Manejo de Redes Avanzadas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <nav class="nav container">
+      <a class="nav__brand" href="index.html">
+        <span class="nav__icon" aria-hidden="true">⬡</span>
+        RIP v2
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="introduccion.html">Introducción</a></li>
+        <li><a href="configuracion.html">Configuración</a></li>
+        <li><a href="verificacion.html">Verificación</a></li>
+        <li><a href="pruebas.html">Pruebas</a></li>
+        <li><a href="diferencias.html">Diferencias</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <p class="hero__badge">Manejo de Redes Avanzadas · ITECSUR</p>
+        <h1>Enrutamiento Dinámico RIP v2</h1>
+        <p class="hero__lead">
+          Protocolo de enrutamiento de vector de distancia con soporte para VLSM, autenticación y multicast.
+          Configuración, verificación y comparación con RIP v1 en redes Cisco.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#temas">Explorar temas</a>
+          <a class="btn btn--ghost" href="configuracion.html">Ver configuración</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="introduccion">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">Introducción</span>
+          <h2>¿De qué trata este material?</h2>
+        </div>
+        <div class="intro-grid">
+          <article class="card card--highlight">
+            <p>
+              El <strong>enrutamiento dinámico RIP v2</strong> (Routing Information Protocol versión 2) es un protocolo
+              de vector de distancia que permite a los routers intercambiar información de enrutamiento automáticamente.
+              A diferencia de RIP v1, la versión 2 soporta VLSM, autenticación y utiliza multicast en lugar de broadcast.
+            </p>
+            <p>
+              Este material cubre desde los conceptos fundamentales hasta la configuración práctica en routers Cisco,
+              incluyendo comandos de verificación, pruebas de conectividad y una comparativa detallada con RIP v1.
+              Ideal para administradores de red que necesitan implementar protocolos de enrutamiento en topologías pequeñas
+              a medianas.
+            </p>
+          </article>
+          <aside class="info-panel">
+            <h3>Objetivos de aprendizaje</h3>
+            <ul>
+              <li>Comprender el funcionamiento de RIP v2 y sus mejoras sobre v1.</li>
+              <li>Configurar RIP v2 en routers Cisco con comandos IOS.</li>
+              <li>Verificar rutas con <code>show ip route</code> y <code>show ip protocols</code>.</li>
+              <li>Realizar pruebas de conectividad con ping y traceroute.</li>
+              <li>Identificar las diferencias clave entre RIP v1 y RIP v2.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="temas">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">Temas</span>
+          <h2>Contenido del curso</h2>
+          <p class="section__desc">
+            Cinco módulos con teoría, configuraciones prácticas, verificación de rutas y evidencia con capturas y video.
+          </p>
+        </div>
+        <div class="topics-grid">
+          <a class="topic-card topic-card--link" href="introduccion.html">
+            <span class="topic-card__num">01</span>
+            <h3>Introducción a RIP v2</h3>
+            <p>Conceptos fundamentales, características principales, métricas y funcionamiento del protocolo.</p>
+            <span class="topic-card__cta">Ver tema →</span>
+          </a>
+          <a class="topic-card topic-card--link" href="configuracion.html">
+            <span class="topic-card__num">02</span>
+            <h3>Configuración</h3>
+            <p>Comandos Cisco IOS paso a paso para habilitar RIP v2, declarar redes y desactivar auto-summary.</p>
+            <span class="topic-card__cta">Ver tema →</span>
+          </a>
+          <a class="topic-card topic-card--link" href="verificacion.html">
+            <span class="topic-card__num">03</span>
+            <h3>Verificación</h3>
+            <p>Comandos de diagnóstico: show ip protocols, show ip route, show ip rip database y debug.</p>
+            <span class="topic-card__cta">Ver tema →</span>
+          </a>
+          <a class="topic-card topic-card--link" href="pruebas.html">
+            <span class="topic-card__num">04</span>
+            <h3>Pruebas de Conectividad</h3>
+            <p>Técnicas de ping, traceroute, interpretación de resultados y diagnóstico de fallos.</p>
+            <span class="topic-card__cta">Ver tema →</span>
+          </a>
+          <a class="topic-card topic-card--link" href="diferencias.html">
+            <span class="topic-card__num">05</span>
+            <h3>RIP v1 vs RIP v2</h3>
+            <p>Tabla comparativa detallada: VLSM, multicast, autenticación, resumen automático y más.</p>
+            <span class="topic-card__cta">Ver tema →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">Video Demostrativo</span>
+          <h2>Configuración Práctica</h2>
+          <p class="section__desc">Video completo que muestra la configuración de RIP v2 en un entorno de simulación Cisco Packet Tracer.</p>
+        </div>
+        <div class="video-wrapper">
+          <video controls>
+            <source src="assets/video/Enrutamiento dinámico RIPv2.mp4" type="video/mp4">
+            Tu navegador no soporta el elemento de video.
+          </video>
+        </div>
+        <p class="video-note">El video muestra la configuración paso a paso, verificación de rutas y pruebas de conectividad entre los routers.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span id="current-year">2026</span> Enrutamiento Dinámico RIP v2 · Manejo de Redes Avanzadas · ITECSUR</p>
+      <p class="site-footer__meta">Material académico · TSUDS · 5.º Semestre</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox__close" type="button" aria-label="Cerrar imagen">&times;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="" alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

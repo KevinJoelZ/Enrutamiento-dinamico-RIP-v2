@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pruebas de conectividad RIP v2: ping, traceroute, interpretación de resultados y diagnóstico de fallos.">
+  <title>Pruebas - RIP v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav__brand" href="index.html">
+        <span class="nav__icon" aria-hidden="true">⬡</span>
+        RIP v2
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="introduccion.html">Introducción</a></li>
+        <li><a href="configuracion.html">Configuración</a></li>
+        <li><a href="verificacion.html">Verificación</a></li>
+        <li><a href="pruebas.html" class="active">Pruebas</a></li>
+        <li><a href="diferencias.html">Diferencias</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span>/</span>
+          <span>Pruebas</span>
+        </nav>
+        <h1>Pruebas de Conectividad</h1>
+        <p class="page-hero__lead">Técnicas de ping, traceroute, interpretación de resultados y diagnóstico de fallos en redes RIP v2.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="sidebar">
+        <h2>Navegación</h2>
+        <a href="index.html">Inicio</a>
+        <a href="#ping" class="is-active">Prueba de Ping</a>
+        <a href="#ping-extendido">Ping Extendido</a>
+        <a href="#traceroute">Traceroute</a>
+        <a href="#escenario">Escenario de Prueba</a>
+        <a href="#diagnostico">Diagnóstico</a>
+      </aside>
+
+      <div class="page-content">
+        <h2 id="ping">Prueba de Ping</h2>
+            
+        <p>Después de configurar y verificar el enrutamiento RIP v2, es esencial realizar pruebas de conectividad para confirmar que los dispositivos pueden comunicarse correctamente a través de la red. Las pruebas más comunes son ping y traceroute.</p>
+
+        <p>El comando ping es la herramienta más básica para verificar la conectividad entre dispositivos. Envía paquetes ICMP Echo Request y espera respuestas ICMP Echo Reply.</p>
+
+        <h3>Uso Básico de Ping</h3>
+        <div class="code-block"><code>Router# ping 192.168.2.1</code></div>
+
+        <h3>Interpretación de Resultados Ping</h3>
+        <ul class="styled-list">
+          <li><strong>!!!!:</strong> Éxito - 4 respuestas recibidas (100% de éxito)</li>
+          <li><strong>..!..:</strong> Parcial - Algunas respuestas perdidas</li>
+          <li><strong>....:</strong> Fallo - Sin respuestas (0% de éxito)</li>
+          <li><strong>U.U.U:</strong> Destino inalcanzable</li>
+        </ul>
+
+        <h3 id="ping-extendido">Prueba de Ping Extendida</h3>
+        <p>Para pruebas más detalladas, podemos usar ping extendido:</p>
+        <div class="code-block"><code>Router# ping
+Protocol [ip]: 
+Target IP address: 192.168.2.1
+Repeat count [5]: 10
+Datagram size [100]: 1500
+Timeout in seconds [2]: 5
+Extended commands [n]: y
+Source address or interface: 192.168.1.1
+Type of service [0]: 
+Set DF bit in IP header? [no]: 
+Validate reply data? [no]: 
+Data pattern [0xABCD]: 
+Loose, Strict, Record, Timestamp, Verbose[none]: 
+Sweep range of sizes [n]: </code></div>
+
+        <h3 id="traceroute">Prueba de Traceroute</h3>
+        <p>Traceroute muestra la ruta completa que siguen los paquetes desde el origen hasta el destino, incluyendo cada router intermedio. Es invaluable para diagnosticar problemas de enrutamiento.</p>
+
+        <h4>Uso de Traceroute</h4>
+        <div class="code-block"><code>Router# traceroute 192.168.3.1</code></div>
+
+        <h4>Interpretación de Traceroute</h4>
+        <ul class="styled-list">
+          <li><strong>* * *:</strong> Timeout - El router no respondió</li>
+          <li><strong>!H:</strong> Host unreachable</li>
+          <li><strong>!N:</strong> Network unreachable</li>
+          <li><strong>!P:</strong> Protocol unreachable</li>
+          <li><strong>!S:</strong> Source route failed</li>
+          <li><strong>!F:</strong> Fragmentation needed</li>
+        </ul>
+
+        <h3 id="escenario">Escenario de Prueba</h3>
+        <p>En nuestra topología, realizaremos las siguientes pruebas:</p>
+        <ul class="styled-list">
+          <li>Ping desde PC1 en red 192.168.1.0/24 hacia PC2 en red 192.168.2.0/24</li>
+          <li>Ping desde PC1 hacia PC3 en red 192.168.3.0/24</li>
+          <li>Traceroute desde Router1 hacia Router3</li>
+          <li>Ping entre todos los routers</li>
+        </ul>
+
+        <h3>Verificación de Rutas Activas</h3>
+        <p>Antes de las pruebas, verificar que las rutas estén activas:</p>
+        <div class="code-block"><code>Router# show ip route
+Router# show ip protocols</code></div>
+
+        <h3 id="diagnostico">Diagnóstico de Fallos</h3>
+        <p>Si las pruebas fallan, verificar:</p>
+        <ul class="styled-list">
+          <li><strong>Tabla de enrutamiento:</strong> ¿Existe la ruta al destino?</li>
+          <li><strong>Interfaces:</strong> ¿Están las interfaces UP/UP?</li>
+          <li><strong>ACLs:</strong> ¿Hay listas de acceso bloqueando ICMP?</li>
+          <li><strong>Firewall:</strong> ¿Está el firewall permitiendo el tráfico?</li>
+          <li><strong>Direcciones IP:</strong> ¿Son correctas las direcciones y máscaras?</li>
+        </ul>
+
+        <h3>Pruebas de Continuidad</h3>
+        <p>Para pruebas de continuidad extendidas, usar ping con parámetros específicos:</p>
+        <div class="code-block"><code>Router# ping 192.168.2.1 repeat 100 timeout 1</code></div>
+
+        <h3>Documentación de Resultados</h3>
+        <p>Es importante documentar los resultados de las pruebas:</p>
+        <ul class="styled-list">
+          <li>Capturar la salida de los comandos</li>
+          <li>Registrar el timestamp de las pruebas</li>
+          <li>Documentar cualquier anomalía</li>
+          <li>Guardar evidencia para auditoría</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Nota:</strong> Si el ping falla, verifica primero que las interfaces estén UP y que las rutas estén presentes en la tabla de enrutamiento antes de investigar problemas más complejos.</p>
+        </div>
+
+        <nav class="topic-nav">
+          <a href="verificacion.html">
+            <span class="topic-nav__label">Anterior</span>
+            <span class="topic-nav__title">Verificación</span>
+          </a>
+          <a href="diferencias.html" class="topic-nav__next">
+            <span class="topic-nav__label">Siguiente</span>
+            <span class="topic-nav__title">Diferencias</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span id="current-year">2026</span> Enrutamiento Dinámico RIP v2 · Manejo de Redes Avanzadas · ITECSUR</p>
+      <p class="site-footer__meta">Material académico · TSUDS · 5.º Semestre</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox__close" type="button" aria-label="Cerrar imagen">&times;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="" alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

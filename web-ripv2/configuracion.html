@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Configuración de RIP v2 en routers Cisco: comandos paso a paso, declaración de redes y desactivación de auto-summary.">
+  <title>Configuración - RIP v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav__brand" href="index.html">
+        <span class="nav__icon" aria-hidden="true">⬡</span>
+        RIP v2
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="introduccion.html">Introducción</a></li>
+        <li><a href="configuracion.html" class="active">Configuración</a></li>
+        <li><a href="verificacion.html">Verificación</a></li>
+        <li><a href="pruebas.html">Pruebas</a></li>
+        <li><a href="diferencias.html">Diferencias</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span>/</span>
+          <span>Configuración</span>
+        </nav>
+        <h1>Configuración de RIP v2</h1>
+        <p class="page-hero__lead">Comandos Cisco IOS paso a paso para habilitar RIP v2, declarar redes y configurar opciones avanzadas.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="sidebar">
+        <h2>Navegación</h2>
+        <a href="index.html">Inicio</a>
+        <a href="#pasos">Pasos de configuración</a>
+        <a href="#comandos" class="is-active">Comandos básicos</a>
+        <a href="#ejemplo">Ejemplo completo</a>
+        <a href="#verificacion">Verificación inicial</a>
+      </aside>
+
+      <div class="page-content">
+        <h2 id="pasos">Pasos de Configuración</h2>
+            
+        <p>La configuración de RIP v2 en routers Cisco es un proceso sencillo que requiere pocos comandos. A continuación se detalla el paso a paso para habilitar RIP v2 en cada router de la topología.</p>
+
+        <h3 id="comandos">Comandos Básicos</h3>
+        <ol class="steps-list">
+          <li><strong>Acceder al modo de configuración global:</strong></li>
+        </ol>
+        <div class="code-block"><code>Router> enable
+Router# configure terminal
+Router(config)#</code></div>
+
+        <ol class="steps-list" start="2">
+          <li><strong>Habilitar RIP versión 2:</strong></li>
+        </ol>
+        <div class="code-block"><code>Router(config)# router rip
+Router(config-router)# version 2</code></div>
+
+        <ol class="steps-list" start="3">
+          <li><strong>Declarar las redes directamente conectadas:</strong></li>
+        </ol>
+        <div class="code-block"><code>Router(config-router)# network 192.168.1.0
+Router(config-router)# network 192.168.2.0</code></div>
+
+        <ol class="steps-list" start="4">
+          <li><strong>(Opcional) Deshabilitar resumen automático:</strong></li>
+        </ol>
+        <div class="code-block"><code>Router(config-router)# no auto-summary</code></div>
+
+        <figure class="figure-showcase">
+          <button class="gallery__trigger" type="button" data-src="assets/images/3.jpeg" data-caption="Configuración de RIP v2 en Router 1">
+            <img src="assets/images/3.jpeg" alt="Configuración de RIP v2 en Router 1">
+          </button>
+          <figcaption>Figura 3: Configuración de RIP v2 en el Router 1</figcaption>
+        </figure>
+
+        <h3 id="ejemplo">Ejemplo Completo de Configuración</h3>
+        <p>Para el Router 1 de nuestra topología, la configuración completa sería:</p>
+        <div class="code-block"><code>Router1> enable
+Router1# configure terminal
+Router1(config)# router rip
+Router1(config-router)# version 2
+Router1(config-router)# network 192.168.1.0
+Router1(config-router)# network 10.0.0.0
+Router1(config-router)# no auto-summary
+Router1(config-router)# end
+Router1# write memory</code></div>
+
+        <figure class="figure-showcase">
+          <button class="gallery__trigger" type="button" data-src="assets/images/4.jpeg" data-caption="Configuración de RIP v2 en Router 2">
+            <img src="assets/images/4.jpeg" alt="Configuración de RIP v2 en Router 2">
+          </button>
+          <figcaption>Figura 4: Configuración de RIP v2 en el Router 2</figcaption>
+        </figure>
+
+        <h3>Configuración en los Demás Routers</h3>
+        <p>El proceso se repite en cada router de la red, declarando las redes directamente conectadas a cada uno. Es crucial que todos los routers tengan la misma configuración de RIP versión 2 para que el enrutamiento funcione correctamente.</p>
+
+        <h3 id="verificacion">Comandos de Verificación Inicial</h3>
+        <p>Después de configurar RIP, podemos verificar que esté funcionando con:</p>
+        <ul class="styled-list">
+          <li><code>show ip protocols</code> - Muestra los protocolos de enrutamiento configurados</li>
+          <li><code>show ip route</code> - Muestra la tabla de enrutamiento</li>
+          <li><code>show running-config</code> - Verifica la configuración actual</li>
+        </ul>
+
+        <figure class="figure-showcase">
+          <button class="gallery__trigger" type="button" data-src="assets/images/5.jpeg" data-caption="Verificación de la configuración RIP en los routers">
+            <img src="assets/images/5.jpeg" alt="Verificación de la configuración RIP">
+          </button>
+          <figcaption>Figura 5: Verificación de la configuración RIP en los routers</figcaption>
+        </figure>
+
+        <div class="callout">
+          <p><strong>Importante:</strong> Siempre guarda la configuración con <code>write memory</code> o <code>copy running-config startup-config</code> para que persista al reiniciar el router.</p>
+        </div>
+
+        <nav class="topic-nav">
+          <a href="introduccion.html">
+            <span class="topic-nav__label">Anterior</span>
+            <span class="topic-nav__title">Introducción</span>
+          </a>
+          <a href="verificacion.html" class="topic-nav__next">
+            <span class="topic-nav__label">Siguiente</span>
+            <span class="topic-nav__title">Verificación</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span id="current-year">2026</span> Enrutamiento Dinámico RIP v2 · Manejo de Redes Avanzadas · ITECSUR</p>
+      <p class="site-footer__meta">Material académico · TSUDS · 5.º Semestre</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox__close" type="button" aria-label="Cerrar imagen">&times;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="" alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

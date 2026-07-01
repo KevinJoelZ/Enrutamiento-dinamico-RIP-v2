@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Introducción al protocolo de enrutamiento dinámico RIP v2: conceptos, características y funcionamiento.">
+  <title>Introducción - RIP v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav__brand" href="index.html">
+        <span class="nav__icon" aria-hidden="true">⬡</span>
+        RIP v2
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="introduccion.html" class="active">Introducción</a></li>
+        <li><a href="configuracion.html">Configuración</a></li>
+        <li><a href="verificacion.html">Verificación</a></li>
+        <li><a href="pruebas.html">Pruebas</a></li>
+        <li><a href="diferencias.html">Diferencias</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span>/</span>
+          <span>Introducción</span>
+        </nav>
+        <h1>Introducción a RIP v2</h1>
+        <p class="page-hero__lead">Fundamentos del protocolo de enrutamiento dinámico, sus características principales y funcionamiento en redes Cisco.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="sidebar">
+        <h2>Navegación</h2>
+        <a href="index.html">Inicio</a>
+        <a href="#conceptos" class="is-active">Conceptos básicos</a>
+        <a href="#caracteristicas">Características</a>
+        <a href="#funcionamiento">Funcionamiento</a>
+        <a href="#usos">¿Cuándo usarlo?</a>
+      </aside>
+
+      <div class="page-content">
+        <h2 id="conceptos">¿Qué es RIP v2?</h2>
+        <p>
+          <strong>RIP (Routing Information Protocol)</strong> es uno de los protocolos de enrutamiento más antiguos y utilizados en redes de computadoras. Es un protocolo de vector de distancia que utiliza el conteo de saltos (hop count) como métrica para determinar la mejor ruta hacia un destino.
+        </p>
+        <p>
+          RIP versión 2 es una evolución significativa de RIP v1, diseñada para superar las limitaciones de la versión original y adaptarse a las necesidades modernas de redes.
+        </p>
+
+        <h2 id="caracteristicas">Características Principales</h2>
+        <ul class="styled-list">
+          <li><strong>Protocolo de Vector de Distancia:</strong> Toma decisiones de enrutamiento basándose en la distancia (número de saltos) a cada destino.</li>
+          <li><strong>Máximo de 15 saltos:</strong> Considera 16 saltos como inalcanzable (infinito).</li>
+          <li><strong>Actualizaciones periódicas:</strong> Envía actualizaciones de enrutamiento cada 30 segundos.</li>
+          <li><strong>Soporte para VLSM:</strong> RIP v2 soporta Máscaras de Subred de Longitud Variable, a diferencia de RIP v1.</li>
+          <li><strong>Autenticación:</strong> Permite autenticación para mayor seguridad.</li>
+          <li><strong>Multicast:</strong> Utiliza dirección multicast 224.0.0.9 en lugar de broadcast.</li>
+        </ul>
+
+        <figure class="figure-showcase">
+          <button class="gallery__trigger" type="button" data-src="assets/images/1.jpeg" data-caption="Topología de red para configuración RIP v2">
+            <img src="assets/images/1.jpeg" alt="Topología de red para configuración RIP v2">
+          </button>
+          <figcaption>Figura 1: Topología de red utilizada para la configuración de RIP v2</figcaption>
+        </figure>
+
+        <h2 id="funcionamiento">Funcionamiento Básico</h2>
+        <p>
+          Los routers que ejecutan RIP intercambian información sobre las rutas que conocen. Cada router mantiene una tabla de enrutamiento con todas las redes alcanzables y el número de saltos para llegar a cada una. Cuando un router recibe una actualización, procesa la información y actualiza su tabla si encuentra una ruta mejor.
+        </p>
+        <p>
+          El proceso de convergencia en RIP puede tardar hasta 180 segundos en casos de fallo, debido a sus temporizadores de invalid, hold-down y flush.
+        </p>
+
+        <figure class="figure-showcase">
+          <button class="gallery__trigger" type="button" data-src="assets/images/2.jpeg" data-caption="Configuración inicial de direcciones IP en los routers">
+            <img src="assets/images/2.jpeg" alt="Configuración inicial de los routers">
+          </button>
+          <figcaption>Figura 2: Configuración inicial de direcciones IP en los routers</figcaption>
+        </figure>
+
+        <h2 id="usos">¿Por qué usar RIP v2?</h2>
+        <p>
+          RIP v2 es ideal para redes pequeñas a medianas debido a su simplicidad y facilidad de configuración. Aunque protocolos más modernos como OSPF o EIGRP ofrecen características avanzadas, RIP v2 sigue siendo útil en:
+        </p>
+        <ul class="styled-list">
+          <li>Redes con topología simple</li>
+          <li>Ambientes donde la convergencia rápida no es crítica</li>
+          <li>Situaciones donde se necesita un protocolo fácil de implementar y mantener</li>
+          <li>Redes con recursos limitados en los routers</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Nota:</strong> RIP v2 es especialmente útil en laboratorios de aprendizaje y en redes donde la simplicidad de configuración es más importante que la convergencia rápida.</p>
+        </div>
+
+        <nav class="topic-nav">
+          <a href="index.html">
+            <span class="topic-nav__label">Anterior</span>
+            <span class="topic-nav__title">Inicio</span>
+          </a>
+          <a href="configuracion.html" class="topic-nav__next">
+            <span class="topic-nav__label">Siguiente</span>
+            <span class="topic-nav__title">Configuración</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span id="current-year">2026</span> Enrutamiento Dinámico RIP v2 · Manejo de Redes Avanzadas · ITECSUR</p>
+      <p class="site-footer__meta">Material académico · TSUDS · 5.º Semestre</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox__close" type="button" aria-label="Cerrar imagen">&times;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="" alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

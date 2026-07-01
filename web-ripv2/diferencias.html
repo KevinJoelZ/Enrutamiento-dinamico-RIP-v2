@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Diferencias entre RIP v1 y RIP v2: tabla comparativa, VLSM, multicast, autenticación y mejoras.">
+  <title>Diferencias - RIP v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav__brand" href="index.html">
+        <span class="nav__icon" aria-hidden="true">⬡</span>
+        RIP v2
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="introduccion.html">Introducción</a></li>
+        <li><a href="configuracion.html">Configuración</a></li>
+        <li><a href="verificacion.html">Verificación</a></li>
+        <li><a href="pruebas.html">Pruebas</a></li>
+        <li><a href="diferencias.html" class="active">Diferencias</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span>/</span>
+          <span>Diferencias</span>
+        </nav>
+        <h1>RIP v1 vs RIP v2</h1>
+        <p class="page-hero__lead">Tabla comparativa detallada de las mejoras y diferencias clave entre RIP versión 1 y versión 2.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="sidebar">
+        <h2>Navegación</h2>
+        <a href="index.html">Inicio</a>
+        <a href="#tabla" class="is-active">Tabla comparativa</a>
+        <a href="#detalladas">Diferencias detalladas</a>
+        <a href="#cuando">¿Cuándo usar cada versión?</a>
+        <a href="#migracion">Migración</a>
+      </aside>
+
+      <div class="page-content">
+        <h2 id="tabla">Tabla Comparativa</h2>
+            
+        <p>RIP versión 2 es una evolución significativa de RIP versión 1, diseñada para superar las limitaciones de la versión original y adaptarse a las necesidades modernas de redes. A continuación se detallan las principales diferencias.</p>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>RIP v1</th>
+                <th>RIP v2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Soporte VLSM</strong></td>
+                <td>No soporta</td>
+                <td>Soporta VLSM</td>
+              </tr>
+              <tr>
+                <td><strong>Máscara de Subred</strong></td>
+                <td>No incluye en actualizaciones</td>
+                <td>Incluye en actualizaciones</td>
+              </tr>
+              <tr>
+                <td><strong>Tipo de Envío</strong></td>
+                <td>Broadcast (255.255.255.255)</td>
+                <td>Multicast (224.0.0.9)</td>
+              </tr>
+              <tr>
+                <td><strong>Autenticación</strong></td>
+                <td>No soporta</td>
+                <td>Soporta autenticación</td>
+              </tr>
+              <tr>
+                <td><strong>Resumen Automático</strong></td>
+                <td>Siempre activo</td>
+                <td>Puede desactivarse</td>
+              </tr>
+              <tr>
+                <td><strong>Compatibilidad</strong></td>
+                <td>Solo con clase</td>
+                <td>Con y sin clase</td>
+              </tr>
+              <tr>
+                <td><strong>Rutas Tag</strong></td>
+                <td>No soporta</td>
+                <td>Soporta etiquetas de ruta</td>
+              </tr>
+              <tr>
+                <td><strong>Next-Hop</strong></td>
+                <td>No incluye</td>
+                <td>Incluye next-hop específico</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="detalladas">Diferencias Detalladas</h3>
+
+        <h4>1. Soporte VLSM (Variable Length Subnet Mask)</h4>
+        <p><strong>RIP v1:</strong> Solo soporta enrutamiento con clase, lo que significa que todas las subredes deben tener la misma máscara dentro de una red clase A, B o C.</p>
+        <p><strong>RIP v2:</strong> Soporta VLSM, permitiendo diferentes tamaños de subred dentro de la misma red clase. Esto es crucial para un uso eficiente del espacio de direcciones IP.</p>
+
+        <h4>2. Método de Envío de Actualizaciones</h4>
+        <p><strong>RIP v1:</strong> Utiliza broadcast (255.255.255.255) para enviar actualizaciones, lo que significa que todos los dispositivos en el segmento de red reciben las actualizaciones, incluso aquellos que no ejecutan RIP.</p>
+        <p><strong>RIP v2:</strong> Utiliza multicast (224.0.0.9), enviando actualizaciones solo a dispositivos que han solicitado recibir tráfico multicast de RIP. Esto reduce el procesamiento innecesario en otros dispositivos.</p>
+
+        <h4>3. Autenticación</h4>
+        <p><strong>RIP v1:</strong> No ofrece soporte de autenticación, lo que lo hace vulnerable a ataques donde routers maliciosos pueden inyectar rutas falsas.</p>
+        <p><strong>RIP v2:</strong> Soporta autenticación mediante texto plano o MD5, proporcionando seguridad adicional para evitar la inyección de rutas no autorizadas.</p>
+
+        <h4>4. Resumen Automático</h4>
+        <p><strong>RIP v1:</strong> Realiza resumen automático en los bordes de red con clase, lo que puede causar problemas en redes con subredes discontinuas.</p>
+        <p><strong>RIP v2:</strong> Permite desactivar el resumen automático con el comando <code>no auto-summary</code>, facilitando el uso de subredes discontinuas.</p>
+
+        <h4>5. Etiquetas de Ruta (Route Tags)</h4>
+        <p><strong>RIP v1:</strong> No soporta etiquetas de ruta.</p>
+        <p><strong>RIP v2:</strong> Soporta etiquetas de ruta que pueden usarse para identificar rutas redistribuidas desde otros protocolos de enrutamiento.</p>
+
+        <h4>6. Campo Next-Hop</h4>
+        <p><strong>RIP v1:</strong> No incluye información de next-hop específica.</p>
+        <p><strong>RIP v2:</strong> Incluye un campo next-hop que puede especificar un router diferente al que envió la actualización, optimizando el enrutamiento en ciertas topologías.</p>
+
+        <h3 id="cuando">¿Cuándo Usar Cada Versión?</h3>
+
+        <h4>Usar RIP v1 cuando:</h4>
+        <ul class="styled-list">
+          <li>La red usa solo direccionamiento con clase</li>
+          <li>Todos los routers son dispositivos antiguos que solo soportan RIP v1</li>
+          <li>No se requiere autenticación</li>
+          <li>La topología es simple y no requiere VLSM</li>
+        </ul>
+
+        <h4>Usar RIP v2 cuando:</h4>
+        <ul class="styled-list">
+          <li>Se necesita VLSM para eficiencia de direcciones</li>
+          <li>Se requiere autenticación por seguridad</li>
+          <li>Se quiere reducir tráfico de broadcast usando multicast</li>
+          <li>La red tiene subredes discontinuas</li>
+          <li>Se necesita interoperabilidad con otros protocolos de enrutamiento</li>
+        </ul>
+
+        <h3 id="migracion">Migración de RIP v1 a RIP v2</h3>
+        <p>Para migrar de RIP v1 a RIP v2:</p>
+        <ol class="steps-list">
+          <li>Verificar que todos los routers soporten RIP v2</li>
+          <li>Configurar <code>version 2</code> en cada router</li>
+          <li>Desactivar auto-summary si se usa VLSM: <code>no auto-summary</code></li>
+          <li>Configurar autenticación si es necesario</li>
+          <li>Verificar la convergencia de la red</li>
+        </ol>
+
+        <div class="callout">
+          <p><strong>Conclusión:</strong> RIP v2 es una mejora significativa sobre RIP v1, ofreciendo características modernas como VLSM, autenticación y multicast. Para cualquier implementación nueva, RIP v2 debería ser la elección predeterminada, mientras que RIP v1 solo se usa en situaciones de compatibilidad con equipos heredados.</p>
+        </div>
+
+        <nav class="topic-nav">
+          <a href="pruebas.html">
+            <span class="topic-nav__label">Anterior</span>
+            <span class="topic-nav__title">Pruebas</span>
+          </a>
+          <a href="index.html" class="topic-nav__next">
+            <span class="topic-nav__label">Siguiente</span>
+            <span class="topic-nav__title">Inicio</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span id="current-year">2026</span> Enrutamiento Dinámico RIP v2 · Manejo de Redes Avanzadas · ITECSUR</p>
+      <p class="site-footer__meta">Material académico · TSUDS · 5.º Semestre</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox__close" type="button" aria-label="Cerrar imagen">&times;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="" alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
